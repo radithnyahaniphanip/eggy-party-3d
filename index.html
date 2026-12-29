@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="description" content="Eggy Party 3D — Game party royale 3D WebGL2 penuh warna dengan 900+ tantangan, 15 jenis rintangan, Eggy Island, Eggy Workshop, dan kustomisasi kostum." />
-<meta property="og:title" content="Eggy Party 3D — 900+ Tantangan" />
-<meta property="og:description" content="Lari, lompat, guling, dan kalahkan 15 Eggy lain melintasi 900+ tantangan balap, survival, dan skor!" />
+<meta name="description" content="Eggy Party 3D — Party Royale 3D dengan Eggy karakter 3D lengkap, 8 kostum unik, Kotak Misteri, 900+ tantangan, Eggy Island, dan Eggy Workshop." />
+<meta property="og:title" content="Eggy Party 3D — 900+ Tantangan & Kostum 3D" />
+<meta property="og:description" content="Lari, lompat, guling, angkat teman, buka Kotak Misteri, dan kalahkan 15 Eggy lain di 900+ arena penuh warna!" />
 <meta property="og:type" content="website" />
 <title>Eggy Party 3D — 900+ Tantangan</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='35' rx='22' ry='25' fill='%23ffcf33' stroke='%23292524' stroke-width='4'/%3E%3Ccircle cx='24' cy='31' r='3.5' fill='%23292524'/%3E%3Ccircle cx='40' cy='31' r='3.5' fill='%23292524'/%3E%3Ccircle cx='18' cy='38' r='3.5' fill='%23fb7185' opacity='.7'/%3E%3Ccircle cx='46' cy='38' r='3.5' fill='%23fb7185' opacity='.7'/%3E%3Cpath d='M26 39q6 5 12 0' fill='none' stroke='%23292524' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='35' rx='22' ry='24' fill='%23ffcf33' stroke='%23292524' stroke-width='4'/%3E%3Ccircle cx='24' cy='30' r='3.8' fill='%23292524'/%3E%3Ccircle cx='40' cy='30' r='3.8' fill='%23292524'/%3E%3Ccircle cx='25' cy='28.8' r='1.3' fill='%23fff'/%3E%3Ccircle cx='41' cy='28.8' r='1.3' fill='%23fff'/%3E%3Ccircle cx='18' cy='37' r='3.8' fill='%23fb7185' opacity='.75'/%3E%3Ccircle cx='46' cy='37' r='3.8' fill='%23fb7185' opacity='.75'/%3E%3Cpath d='M27 38q5 5 10 0' fill='none' stroke='%23292524' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -26,69 +26,57 @@
   </div>
 </div>
 
-<!-- ── MAIN MENU OVERLAY (Live 3D Eggy Island behind) ───────────────── -->
+<!-- ── MAIN MENU OVERLAY (Center left open for live 3D Eggy hero!) ────── -->
 <div id="menu-overlay">
   <header class="menu-top">
     <div class="brand-badge">
-      <span class="eggy-logo-dot"></span>
+      <div class="eggy-emblem" aria-hidden="true">
+        <span class="ee-eye l"></span><span class="ee-eye r"></span>
+        <span class="ee-cheek l"></span><span class="ee-cheek r"></span>
+        <span class="ee-smile"></span>
+      </div>
       <div>
         <h1>EGGY PARTY <span>3D</span></h1>
-        <p class="subtitle">900+ Tantangan · 15 Rintangan · 8 Tema</p>
+        <p class="subtitle">900+ Map · Kostum 3D · Party Royale</p>
       </div>
     </div>
     <div class="menu-stats">
-      <div class="stat-pill" title="Koin">🪙 <span id="stat-coins">250</span></div>
-      <div class="stat-pill" title="Piala Kemenangan">🏆 <span id="stat-wins">0</span></div>
-      <button class="icon-circle" id="btn-menu-sound" title="Suara">🔊</button>
+      <div class="stat-pill coin" title="Koin">🪙 <span id="stat-coins">250</span></div>
+      <div class="stat-pill trophy" title="Piala Kemenangan">🏆 <span id="stat-wins">0</span></div>
+      <button class="icon-circle" id="btn-menu-sound" title="Suara" aria-label="Toggle suara">🔊</button>
     </div>
   </header>
 
-  <main class="menu-grid" aria-label="Pilih Mode">
-    <button class="mode-card primary" id="btn-play-classic">
-      <span class="mc-icon">🎉</span>
-      <span class="mc-body">
-        <b>Classic Party (3 Ronde)</b>
-        <small>Lawan 15 bot · Balap → Survival → Final Mahkota</small>
-      </span>
-      <span class="mc-tag">MAIN</span>
+  <nav class="menu-dock" aria-label="Menu Cepat">
+    <button class="dock-btn" id="btn-open-wardrobe">
+      <span class="dock-ico">👕</span>
+      <span class="dock-lbl">Kostum</span>
     </button>
-
-    <button class="mode-card accent" id="btn-open-stages">
-      <span class="mc-icon">🗺️</span>
-      <span class="mc-body">
-        <b>900+ Tantangan</b>
-        <small>450 Balap · 250 Survival · 200 Skor (Cari #1–#900)</small>
-      </span>
-      <span class="mc-tag">900</span>
+    <button class="dock-btn gacha" id="btn-open-gacha">
+      <span class="dock-badge">80🪙</span>
+      <span class="dock-ico">🎁</span>
+      <span class="dock-lbl">Kotak Misteri</span>
     </button>
-
-    <button class="mode-card" id="btn-play-island">
-      <span class="mc-icon">🏝️</span>
-      <span class="mc-body">
-        <b>Eggy Island</b>
-        <small>Lobby santai · Piano lantai, trampolin, bianglala & bola</small>
-      </span>
+    <button class="dock-btn" id="btn-open-stages">
+      <span class="dock-badge mint">900</span>
+      <span class="dock-ico">🗺️</span>
+      <span class="dock-lbl">900+ Map</span>
     </button>
-
-    <button class="mode-card" id="btn-open-workshop">
-      <span class="mc-icon">🛠️</span>
-      <span class="mc-body">
-        <b>Eggy Workshop</b>
-        <small>Buat lintasan rintangan sendiri & langsung uji coba!</small>
-      </span>
+    <button class="dock-btn" id="btn-open-workshop">
+      <span class="dock-ico">🛠️</span>
+      <span class="dock-lbl">Workshop</span>
     </button>
+  </nav>
 
-    <button class="mode-card wide" id="btn-open-wardrobe">
-      <span class="mc-icon">👑</span>
-      <span class="mc-body">
-        <b>Kostum Eggy (Wardrobe)</b>
-        <small>10 Warna · 6 Ekspresi Lucu · 8 Topi & Aksesori</small>
-      </span>
-    </button>
-  </main>
-
-  <footer class="menu-hint">
-    <span>Kontrol Desktop: <b>WASD / Panah</b> gerak · <b>Spasi</b> lompat · <b>Shift</b> guling · <b>E</b> seruduk · <b>Q</b> item · <b>Seret</b> kamera</span>
+  <footer class="menu-bottom">
+    <div class="menu-drag-tip">👆 Geser untuk putar Eggy 360°</div>
+    <div class="menu-cta">
+      <button class="cta-island" id="btn-play-island">🏝️ Eggy Island</button>
+      <button class="cta-play" id="btn-play-classic">
+        <span class="cta-title">🎉 MULAI PESTA!</span>
+        <span class="cta-sub">Classic Party · 3 Ronde</span>
+      </button>
+    </div>
   </footer>
 </div>
 
@@ -105,6 +93,9 @@
         <span id="hud-qual-lbl">Lolos</span>
         <b id="hud-qual">0/10</b>
       </div>
+      <div class="pill rank-pill" id="hud-rank-wrap">
+        <b id="hud-rank">#1/16</b>
+      </div>
     </div>
 
     <div class="hud-center">
@@ -115,51 +106,87 @@
     </div>
 
     <div class="hud-right">
-      <button class="icon-circle sm" id="btn-hud-sound" title="Suara">🔊</button>
-      <button class="icon-circle sm" id="btn-hud-respawn" title="Ulang dari Checkpoint">↺</button>
-      <button class="icon-circle sm" id="btn-hud-menu" title="Kembali ke Menu">☰</button>
+      <button class="icon-circle sm" id="btn-emote-toggle" title="Emote" aria-label="Buka emote">😊</button>
+      <button class="icon-circle sm" id="btn-hud-sound" title="Suara" aria-label="Toggle suara">🔊</button>
+      <button class="icon-circle sm" id="btn-hud-respawn" title="Ulang dari Checkpoint" aria-label="Respawn">↺</button>
+      <button class="icon-circle sm" id="btn-hud-menu" title="Kembali ke Menu" aria-label="Menu">☰</button>
     </div>
   </div>
 
-  <!-- Live Banner (MULAI! / LOLOS! / Note / Event) -->
+  <!-- Emote picker popup -->
+  <div id="emote-bar" style="display:none;" role="group" aria-label="Pilih Emote">
+    <button class="emote-chip" data-emote="wave"><span>👋</span>Hai</button>
+    <button class="emote-chip" data-emote="dance"><span>💃</span>Joget</button>
+    <button class="emote-chip" data-emote="cheer"><span>🎉</span>Hore</button>
+    <button class="emote-chip" data-emote="dizzy"><span>💫</span>Pusing</button>
+  </div>
+
+  <!-- Live Countdown / Event Banner -->
   <div id="center-banner"></div>
 
-  <!-- Eggy Island Hint Pill -->
+  <!-- Eggy Island quick-jump bar -->
   <div id="island-bar" style="display:none;">
     <button class="pill btn-pill" id="btn-island-piano">🎹 Piano</button>
     <button class="pill btn-pill" id="btn-island-ball">⚽ Bola</button>
     <button class="pill btn-pill" id="btn-island-jump">🎪 Trampolin</button>
+    <button class="pill btn-pill" id="btn-island-gacha">🎁 Gacha</button>
     <button class="pill btn-pill accent-btn" id="btn-island-party">🎉 Main Party</button>
   </div>
 
-  <!-- Mobile & Desktop Controls -->
+  <!-- Controls (Joystick on mobile/touch, Key hints on desktop) -->
   <div id="touch-controls">
-    <!-- Virtual Joystick (bottom-left) -->
     <div id="joystick-zone" aria-label="Joystick Gerak">
       <div id="joystick-base">
         <div id="joystick-knob"></div>
       </div>
     </div>
 
-    <!-- Right Action Buttons -->
+    <div id="desktop-hint">
+      <b>WASD</b> Gerak · <b>Spasi</b> Lompat · <b>Shift</b> Roll · <b>E</b> Dive · <b>G</b> Angkat · <b>Q</b> Item · <b>Seret</b> Kamera
+    </div>
+
     <div id="action-zone">
       <button class="act-btn item-btn" id="btn-item" title="Pakai Item (Q)">
-        <span id="item-ico">📦</span>
+        <kbd class="kb-key">Q</kbd>
+        <span id="item-ico" class="act-ico">📦</span>
         <small>Item</small>
       </button>
+      <button class="act-btn grab-btn" id="btn-grab" title="Angkat / Lempar Eggy (G)">
+        <kbd class="kb-key">G</kbd>
+        <span class="act-ico">🤲</span>
+        <small>Angkat</small>
+      </button>
       <button class="act-btn dive-btn" id="btn-dive" title="Seruduk / Dive (E)">
-        <span>💨</span>
+        <kbd class="kb-key">E</kbd>
+        <span class="act-ico">💨</span>
         <small>Dive</small>
       </button>
       <button class="act-btn roll-btn" id="btn-roll" title="Guling Cepat (Shift)">
+        <kbd class="kb-key">⇧</kbd>
         <span class="cd-ring" id="roll-cd"></span>
-        <span>🌀</span>
+        <span class="act-ico">🌀</span>
         <small>Roll</small>
       </button>
       <button class="act-btn jump-btn" id="btn-jump" title="Lompat (Spasi)">
-        <span>⬆️</span>
+        <kbd class="kb-key">␣</kbd>
+        <span class="act-ico">⬆️</span>
         <small>Lompat</small>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── VICTORY PODIUM OVERLAY (Live 3D Podium with confetti!) ────────── -->
+<div id="podium-overlay" style="display:none;">
+  <div class="podium-bar">
+    <div class="pod-info">
+      <h2 id="pod-title">JUARA #1! 🏆</h2>
+      <p id="pod-sub">Kamu merayakan kemenangan di Podium!</p>
+    </div>
+    <div class="pod-reward" id="pod-coins">+100 🪙</div>
+    <div class="pod-actions">
+      <button class="btn-toy primary" id="pod-primary">Ronde Berikutnya →</button>
+      <button class="btn-toy" id="pod-menu">Kembali ke Lobby</button>
     </div>
   </div>
 </div>
@@ -210,15 +237,19 @@
   </div>
 </dialog>
 
-<!-- ── WARDROBE MODAL ────────────────────────────────────────────────── -->
+<!-- ── WARDROBE MODAL (Kostum, Warna, Ekspresi, Topi) ────────────────── -->
 <dialog id="modal-wardrobe" class="eggy-modal narrow" aria-label="Kostum Eggy">
   <div class="modal-head">
-    <h2>👑 Kostum Eggy</h2>
+    <h2>👕 Kostum Eggy</h2>
     <button class="icon-circle sm" data-close="modal-wardrobe">✕</button>
   </div>
   <div class="modal-body">
     <div class="wardrobe-preview">
-      <canvas id="wardrobe-canvas" width="200" height="200"></canvas>
+      <canvas id="wardrobe-canvas" width="220" height="220"></canvas>
+    </div>
+    <div>
+      <div class="sec-lbl">Kostum 3D Lengkap</div>
+      <div class="chip-grid" id="wd-outfits"></div>
     </div>
     <div>
       <div class="sec-lbl">Warna Tubuh</div>
@@ -238,7 +269,33 @@
   </div>
 </dialog>
 
-<!-- ── RESULT / VICTORY MODAL ────────────────────────────────────────── -->
+<!-- ── BLIND BOX GACHA MODAL (Kotak Misteri) ─────────────────────────── -->
+<dialog id="modal-gacha" class="eggy-modal narrow" aria-label="Kotak Misteri Blind Box">
+  <div class="modal-head">
+    <h2>🎁 Kotak Misteri</h2>
+    <button class="icon-circle sm" data-close="modal-gacha">✕</button>
+  </div>
+  <div class="modal-body gacha-body">
+    <div class="gacha-stage">
+      <div class="gacha-capsule" id="gacha-capsule" aria-hidden="true">
+        <div class="cap-top"></div>
+        <div class="cap-band"></div>
+        <div class="cap-bot"></div>
+        <div class="cap-star">✨</div>
+      </div>
+    </div>
+    <div class="gacha-result" id="gacha-result">Buka Kotak Misteri untuk mendapatkan Kostum 3D Langka!</div>
+    <div class="gacha-meta">
+      <span class="pill stat-mini">🪙 Saldo: <b id="gacha-coins">250</b></span>
+      <span class="pill stat-mini" id="gacha-progress">Koleksi: 3/8 Kostum</span>
+    </div>
+  </div>
+  <div class="modal-foot" style="justify-content:center;">
+    <button class="btn-toy primary lg" id="btn-spin-gacha">🎁 Buka Kotak (80 🪙)</button>
+  </div>
+</dialog>
+
+<!-- ── RESULT / ELIMINATED / WORKSHOP MODAL ──────────────────────────── -->
 <dialog id="modal-result" class="eggy-modal narrow" aria-label="Hasil Ronde">
   <div class="modal-body" style="text-align:center; padding:26px 22px;">
     <div id="res-emoji" style="font-size:56px; line-height:1;">🏆</div>
