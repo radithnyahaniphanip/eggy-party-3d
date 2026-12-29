@@ -1,16 +1,23 @@
-# Eggy Party 3D — 900+ Tantangan
+# Eggy Party 3D
 
-Game *party royale* 3D berbasis **WebGL2 + Web Audio API** tanpa dependensi eksternal yang tajam di layar HP maupun desktop, terinspirasi oleh *Eggy Party*.
+Game **Party Royale 3D** berbasis **WebGL2** murni (tanpa dependensi/CDN eksternal) yang terinspirasi dari **Eggy Party**, dengan **900 tantangan unik**, karakter **Eggy 3D multi-bagian beranimasi**, **8 kostum 3D lengkap**, **Kotak Misteri (Blind Box Gacha)**, **Eggy Island**, dan **Eggy Workshop**.
 
 ## Fitur Utama
-- **900+ Tantangan Unik (`#001`–`#900`)**: 450 *Race Party*, 250 *Survival Party* (Hex-a-Drop, Sweeper Spin, Crumble Ring, Bomb Rain), dan 200 *Score Party* (Coin & Star Rush) melintasi **8 tema warna-warni**.
-- **15 Jenis Rintangan Fisika 3D**: Platform statis & bergerak, palu putar raksasa, palang *sweeper*, *conveyor belt*, trampolin lompat tinggi, ubin heksagon jatuh, meja putar, lantai es licin, jalur *speed boost*, bandul bola besi, gerbang dorong, laser berwaktu, bola batu menggelinding, dan papan keseimbangan sempit.
-- **Classic Party (3 Ronde vs 15 Bot AI)**: Eliminasi bertahap dari Balap → Survival → Final Mahkota.
-- **Eggy Island (Lobby Santai)**: Trampolin, **piano lantai** interaktif yang berbunyi, bola sepak fisika, bianglala raksasa, dan NPC Eggy.
-- **Eggy Workshop (Editor Map)**: Rancang lintasan rintangan sendiri, simpan ke browser (`localStorage`), dan langsung uji coba!
-- **Kostum Eggy (Wardrobe)**: 10 warna tubuh, 6 ekspresi wajah, dan 8 topi lucu.
-- **Item Usil**: Ikan Penampar (*Fin-isher*), Bola Bowling, Bom, dan Roket Boost.
+- **Karakter Eggy 3D Menggemaskan & Hidup:** Tubuh telur *chubby* berkilau, mata dengan *catchlight* & kedipan otomatis, mulut ekspresif, pipi merah, lengan & kaki animasi (jalan, lari, lompat, joget, dadah, pusing, mengangkat teman), plus aura bola berguling (*Roll*).
+- **8 Kostum 3D Lengkap & Wardrobe:** *Classic* (ransel merah), *Beruang*, *Kelinci*, *Katak*, *Hiu*, *Astronaut* (jetpack), *Raja* (jubah + mahkota), dan *Ninja* (katana + ikat kepala) — lengkap dengan 10 warna, 6 ekspresi wajah, dan 8 topi/aksesori.
+- **Kotak Misteri (Blind Box Gacha):** Buka kapsul misteri dengan koin untuk mengoleksi kostum 3D & hadiah acak!
+- **900 Tantangan Unik (`#001`–`#900`):** 450 *Race*, 250 *Survival* (termasuk *Hex-a-Drop* & *Sweeper Spin*), dan 200 *Score*, lengkap dengan pencarian `#kode`, filter mode, filter 8 tema pastel, dan *countdown* `3-2-1-MULAI!`.
+- **Rintangan & Mekanika Lengkap:** Palu ayun, *sweeper*, *conveyor* panah bergerak, platform gerak, trampolin bullseye, *turntable* warna-warni, lantai es, *speed boost*, pendulum, gerbang geser, laser, *boulder*, jembatan heksagonal, **Pintu Dobrak (*Door Dash*)**, dan **Kipas Angin (*Wind Fan*)**.
+- **Angkat & Lempar + Emote + Podium Kemenangan:** Angkat Eggy lain lalu lempar (`G`), gunakan 4 emote animasi (`Hai`, `Joget`, `Hore`, `Pusing`), dan rayakan kemenangan di **Podium 3D** dengan hujan konfeti!
+- **Eggy Island & Eggy Workshop:** Lobi 3D interaktif (piano lantai 8 nada, bola sepak, trampolin, bianglala, mesin gacha raksasa) dan editor map custom yang bisa disimpan & langsung diuji coba.
 
 ## Kontrol
-- **HP**: Joystick sentuh kiri + tombol **Lompat**, **Roll**, **Dive**, **Item** + seret layar untuk putar kamera.
-- **Desktop**: `WASD` / Panah gerak, `Spasi` lompat, `Shift` guling cepat, `E` seruduk, `Q` pakai item.
+- **Desktop:** `WASD` / Panah (gerak), `Spasi` (lompat), `Shift` (guling), `E` (dive), `G` (angkat/lempar), `Q` (pakai item), seret layar (putar kamera / putar Eggy 360° di menu).
+- **HP / Tablet:** Joystick sentuh + 5 tombol aksi ergonomis (Lompat, Roll, Dive, Angkat, Item).
+
+## Menjalankan Secara Lokal
+Buka folder ini dengan server statis:
+```bash
+python3 -m http.server 8080
+```
+Lalu akses `http://localhost:8080`.
